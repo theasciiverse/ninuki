@@ -45,7 +45,7 @@ LIBS = @LIBDIR@ -lwms-$(SYSTEM_TYPE) @LIBS@
 
 # Various CFLAGS options.  Pick what fits your compiler.
 # I try to guess what will give the best optimization, but I may be wrong.
-CFLAGS = @CFLAGS@ $(INCS)
+CFLAGS = @CFLAGS@ $(INCS) -g
 # CFLAGS = -ggdb -DDEBUG=1 -Wall $(INCS)
 
 LFLAGS = $(LIBS)
