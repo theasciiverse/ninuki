@@ -165,7 +165,7 @@ AC_TIME_WITH_SYS_TIME
 AC_CHECK_HEADER(
   sun/audioio.h,
   AC_DEFINE(SUN_SOUND))
-AC_CHECK_HEADER(machine/soundcard.h, AC_DEFINE(LINUX_SOUND))
+AC_CHECK_HEADER(linux/soundcard.h, AC_DEFINE(LINUX_SOUND))
 WMS_CHECK_H_ERRNO
 WMS_CHECK_SOCKETS
 if test "$cross_compiling" = "yes" ; then

@@ -14,7 +14,7 @@
 #if  !HAVE_GETDTABLESIZE
 #include <sys/resource.h>
 #endif
-#include <machine/soundcard.h>
+#include <linux/soundcard.h>
 #include <sys/wait.h>
 #endif
 
