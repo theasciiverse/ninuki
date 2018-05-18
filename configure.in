@@ -164,10 +164,8 @@ AC_CHECK_HEADERS(memory.h sys/select.h unistd.h assert.h stdlib.h string.h netin
 AC_TIME_WITH_SYS_TIME
 AC_CHECK_HEADER(
   sun/audioio.h,
-  AC_DEFINE(SUN_SOUND),
-  AC_CHECK_HEADER(
-    machine/soundcard.h,
-    AC_DEFINE(LINUX_SOUND)))	
+  AC_DEFINE(SUN_SOUND))
+AC_CHECK_HEADER(machine/soundcard.h, AC_DEFINE(LINUX_SOUND))
 WMS_CHECK_H_ERRNO
 WMS_CHECK_SOCKETS
 if test "$cross_compiling" = "yes" ; then
