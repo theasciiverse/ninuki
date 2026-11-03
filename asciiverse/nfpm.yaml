@@ -1,0 +1,38 @@
+# System packages (.deb, .rpm, .apk, Arch) for Ninuki, built by nfpm from
+# the same static binary as the av archive. The release workflow sets
+# VERSION, RELEASE (our packaging release) and ARCH (amd64 or arm64).
+#
+# Named ninuki, binary /usr/bin/ninuki: Debian and Ubuntu ship the same
+# program as the package pente (/usr/games/pente), so ours must not take
+# that name; both can be installed side by side. No .desktop file on
+# purpose: av is the one place titles are started from.
+name: ninuki
+arch: ${ARCH}
+platform: linux
+version: ${VERSION}
+release: ${RELEASE}
+section: games
+priority: optional
+maintainer: Asciiverse <packages@asciiverse.sh>
+vendor: Asciiverse
+homepage: https://github.com/theasciiverse/ninuki
+license: GPL-2.0-or-later
+description: |
+  Five in a row with captures, against the computer or a friend.
+  William Shubert's pente 2.2.5 (2001), the program Debian ships as
+  pente, built for the terminal only: two stones flanked are taken, five
+  in a row or five captured pairs wins, six computer strengths.
+  Packaged by Asciiverse.
+contents:
+  - src: out/ninuki
+    dst: /usr/bin/ninuki
+    file_info: { mode: 0755 }
+  - src: man6/pente.6
+    dst: /usr/share/man/man6/ninuki.6
+    file_info: { mode: 0644 }
+  - src: COPYING
+    dst: /usr/share/doc/ninuki/copyright
+    file_info: { mode: 0644 }
+  - src: PATCHES.md
+    dst: /usr/share/doc/ninuki/PATCHES.md
+    file_info: { mode: 0644 }
