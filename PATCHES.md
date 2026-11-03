@@ -21,6 +21,11 @@ rules are Shubert's, unchanged.
 
 ## Changes
 
+- **Builds on macOS**: `wmslib/src/wms.h` declares `memmove` itself unless
+  `HAVE_MEMMOVE` is set, and configure never sets it. macOS's `string.h`
+  makes `memmove` a fortify macro, so that declaration did not compile there
+  (`unknown type name '__builtin_object_size'`). `asciiverse/build.sh` sets
+  `HAVE_MEMMOVE=1` on macOS; no source file changed.
 - **Builds without X11**: `wmslib/src/abut/abut.c` and `msg.c` were the only
   files of the X button library not wrapped in `#ifdef X11_DISP` like the
   other 21, so a curses-only build failed. Now guarded the same way.
