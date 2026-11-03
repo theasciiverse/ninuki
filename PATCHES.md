@@ -41,3 +41,7 @@ Alpine for the static musl binary, `CURSES=ncurses` on macOS).
 on a `v<version>-av.<n>` tag, with .deb, .rpm, .apk and Arch packages named
 `ninuki` (`asciiverse/nfpm.yaml`), so they never collide with Debian's
 `pente`. No Windows build: the computer player runs as a forked process.
+
+The catalog preview, `asciiverse/ninuki.cast`, is recorded by
+`asciiverse/record-preview.py`: asciinema in tmux, with a small player that
+reads the board and plays against the computer at a person's pace.
