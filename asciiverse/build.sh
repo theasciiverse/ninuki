@@ -17,8 +17,9 @@ cd "$build"
 autoconf 2>/dev/null
 # wms.h declares memmove itself unless HAVE_MEMMOVE, which configure never
 # sets; macOS's string.h makes memmove a fortify macro, so that declaration
-# fails to compile there. Every system has memmove now.
-[ "$(uname)" = Darwin ] && export CFLAGS="-g -O2 -DHAVE_MEMMOVE=1"
+# fails to compile there. Every system has memmove now. It rides on CC,
+# because configure sets CFLAGS itself and ignores the environment's.
+[ "$(uname)" = Darwin ] && export CC="${CC:-cc} -DHAVE_MEMMOVE=1"
 ./configure --without-x >/dev/null
 sys=$(sed -n 's/^SYSTEM_TYPE *= *//p' Makefile)
 # upstream links -lcurses -ltermcap; one curses library is all it needs
