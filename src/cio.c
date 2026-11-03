@@ -89,8 +89,8 @@ bd_loc_t  cio_init(int *comp_level, uint winner, pl_t *game)  {
 static bool  open_window(void)  {
   if (getenv("TERM") == NULL)
     return(FALSE);
-  printf("Pente version " VERSION ", Copyright (C) 1994-1995 William Shubert\n"
-	 "   Pente comes with ABSOLUTELY NO WARRANTY and is distrubuted\n"
+  printf("Ninuki version " VERSION ", Copyright (C) 1994-1995 William Shubert\n"
+	 "   Ninuki comes with ABSOLUTELY NO WARRANTY and is distrubuted\n"
 	 "   under the Gnu General Public Licence, Version 2\n"
 	 "   See the file \"COPYING\" for details.\n");
   sleep(5);
@@ -127,7 +127,7 @@ void  cio_draw(pl_t *game, bool forced) {
   mvprintw(13,1, "Q: Quit");
   mvprintw(14,1, "R: Restart");
   mvprintw(15,1, "L: Redraw");
-  mvprintw(4,62, "Pente " VERSION);
+  mvprintw(4,62, "Ninuki " VERSION);
   mvprintw(5,62, DATE);
   mvprintw(6,62, "Bill Shubert");
   mvprintw(7,62, "wms@igoweb.org");

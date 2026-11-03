@@ -22,9 +22,9 @@ bd_loc_t  text_init(int *comp_level, uint winner, pl_t *game)  {
   static bool  first_time = TRUE;
   
   if (first_time)  {
-    printf("Pente version " VERSION ", Copyright (C) 1994-1995 "
+    printf("Ninuki version " VERSION ", Copyright (C) 1994-1995 "
 	   "William Shubert\n"
-	   "   Pente comes with ABSOLUTELY NO WARRANTY and is distrubuted\n"
+	   "   Ninuki comes with ABSOLUTELY NO WARRANTY and is distrubuted\n"
 	   "   under the Gnu General Public Licence, Version 2\n"
 	   "   See the file \"COPYING\" for details.\n");
     first_time = FALSE;

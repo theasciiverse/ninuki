@@ -6,6 +6,8 @@
 
 #include <math.h>
 #include <wms.h>
+
+#ifdef  X11_DISP  /* Asciiverse: like the rest of but/ and abut/ */
 #include <but/but.h>
 #include <but/text.h>
 #include <but/ctext.h>
@@ -397,3 +399,5 @@ static void  fillboxDead(But *but)  {
     mwin->win = NULL;
   }
 }
+
+#endif  /* X11_DISP */

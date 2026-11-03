@@ -5,6 +5,8 @@
  */
 
 #include <wms.h>
+
+#ifdef  X11_DISP  /* Asciiverse: like the rest of but/ and abut/ */
 #include <but/but.h>
 #ifdef  _ABUT_ABUT_H_
   Levelization Error.
@@ -74,3 +76,4 @@ void  abut_setPixmaps(Abut *a, Pixmap ul, Pixmap lr, Pixmap bg)  {
   }
 }
 
+#endif  /* X11_DISP */

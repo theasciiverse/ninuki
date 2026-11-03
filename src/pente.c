@@ -42,7 +42,7 @@ static struct  {
   {NULL, NULL, NULL}};
 
 static ClpSetup  clpVars[] = {
-  CLPSETUP_MSG("Pente " VERSION " by William Shubert - " DATE),
+  CLPSETUP_MSG("Ninuki " VERSION " by William Shubert - " DATE),
   CLPSETUP_MSG(""),
   {"VersionNumber", VERSION, NULL, 0, NULL},
   {"version,-version", "f", "Print version information",
@@ -124,7 +124,7 @@ int  main(int argc, char *argv[])  {
   play_level[1] = clp_getInt(pe_clp, "player2");
   
   if (clp_getBool(pe_clp, "version"))  {
-    printf("Pente " VERSION " by William Shubert (wms@igoweb.org) "
+    printf("Ninuki " VERSION " by William Shubert (wms@igoweb.org) "
 	   DATE "\n");
     exit(0);
   }
@@ -146,11 +146,11 @@ int  main(int argc, char *argv[])  {
     } while (!game_over);
     if (pl_nmoves(&game) != 34)  {
       fprintf(stderr,
-	      "pente: Timing invalid.  Game play was not deterministic.  "
+	      "ninuki: Timing invalid.  Game play was not deterministic.  "
 	      "%d moves.\n", pl_nmoves(&game));
       exit(1);
     }
-    printf("pente: Timed game was %d moves long.\n", pl_nmoves(&game));
+    printf("ninuki: Timed game was %d moves long.\n", pl_nmoves(&game));
     exit(0);
   }
   
@@ -189,18 +189,18 @@ int  main(int argc, char *argv[])  {
 		   from_c, to_c);
 	break;
       } else  {
-	fprintf(stderr, "Pente: Could not start up %s display.\n"
+	fprintf(stderr, "ninuki: Could not start up %s display.\n"
 		"       Other displays are available with these commands:\n",
 		disp[tnum].name);
 	for (++tnum;  disp[tnum].name != NULL;  ++tnum)  {
-	  fprintf(stderr, "         pente -%s\n",
+	  fprintf(stderr, "         ninuki -%s\n",
 		  disp[tnum].name);
 	}
 	exit(1);
       }
     }
     if (!disp[tnum].init)  {
-      fprintf(stderr, "pente: Error - Init failed.\n");
+      fprintf(stderr, "ninuki: Error - Init failed.\n");
       exit(1);
     }
     break;
@@ -213,13 +213,13 @@ int  main(int argc, char *argv[])  {
 		 disp[tnum].selectmove, disp[tnum].show_think, &game, resp,
 		 from_c, to_c);
     } else  {
-      fprintf(stderr, "pente: Display type \"%s\" failed.\n",
+      fprintf(stderr, "ninuki: Display type \"%s\" failed.\n",
 	      disp[tnum].name);
       exit(1);
     }
     break;
   default:
-    fprintf(stderr, "pente: At most one display type can be specified.\n");
+    fprintf(stderr, "ninuki: At most one display type can be specified.\n");
     exit(1);
   }
   
@@ -280,7 +280,7 @@ static void  play_pente(int level[BD_MAXPLAYERS],
 	paused = FALSE;
       assert(pl_movep(game, loc));
       if (!pl_movep(game, loc))  {
-	fprintf(stderr, "pente: Illegal move reported.\n");
+	fprintf(stderr, "ninuki: Illegal move reported.\n");
 	exit(1);
       }
       old_cap = pl_board(game)->captures[player];
@@ -337,7 +337,7 @@ static void  stealth(void)  {
   
   pid = fork();
   if (pid < 0)  {
-    perror("pente: fork() failed");
+    perror("ninuki: fork() failed");
     return;
   } else if (pid > 0)
     /* Parent just exits. */
