@@ -6,6 +6,9 @@
  * Command Line Parse.
  */
 
+#ifdef _WIN32
+#include <direct.h>	/* Asciiverse: _mkdir() */
+#endif
 #include <wms.h>
 #include <stdio.h>
 #include <string.h>
@@ -158,7 +161,12 @@ bool  clp_rFile(Clp *clp, const char *fname)  {
   showErrs = FALSE;
   if (fname[0] == '~')  {
     /* Prepend "$HOME" */
+#ifdef _WIN32
+    /* Asciiverse: on Windows, %APPDATA%\ninuki stands in for ~ */
+    home = getenv("APPDATA");
+#else
     home = getenv("HOME");
+#endif
     if (home == NULL)  {
       fprintf(stderr,
 	      "%s: Error: Could not find environment variable \"HOME\".\n",
@@ -167,7 +175,11 @@ bool  clp_rFile(Clp *clp, const char *fname)  {
       str_deinit(&full_fn);
       return(FALSE);
     }
+#ifdef _WIN32
+    str_print(&full_fn, "%s/ninuki/%s", home, fname+1);
+#else
     str_print(&full_fn, "%s/%s", home, fname+1);
+#endif
   }
   ifile = fopen(str_chars(&full_fn), "r");
   if (ifile != NULL)  {
@@ -217,7 +229,12 @@ void  clp_wFile(Clp *clp, const char *fname, const char *pname)  {
   str_initChars(&full_fn, fname);
   if (fname[0] == '~')  {
     /* Prepend "$HOME" */
+#ifdef _WIN32
+    /* Asciiverse: on Windows, %APPDATA%\ninuki stands in for ~ */
+    home = getenv("APPDATA");
+#else
     home = getenv("HOME");
+#endif
     if (home == NULL)  {
       fprintf(stderr,
 	      "%s: Error: Could not find environment variable \"HOME\".\n",
@@ -225,7 +242,13 @@ void  clp_wFile(Clp *clp, const char *fname, const char *pname)  {
       str_deinit(&full_fn);
       return;
     }
+#ifdef _WIN32
+    str_print(&full_fn, "%s/ninuki", home);
+    _mkdir(str_chars(&full_fn));
+    str_print(&full_fn, "%s/ninuki/%s", home, fname+1);
+#else
     str_print(&full_fn, "%s/%s", home, fname+1);
+#endif
   }
   prevMask = umask(0177);
   ofile = fopen(str_chars(&full_fn), "w");

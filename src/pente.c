@@ -335,6 +335,12 @@ static void  stealth(void)  {
   int  tty;
 #endif
   
+#ifdef _WIN32
+  /* Asciiverse: no fork() on Windows; only the X11 edition calls this */
+  (void)pid;
+  return;
+#define  fork()  (-1)	/* not reached */
+#endif
   pid = fork();
   if (pid < 0)  {
     perror("ninuki: fork() failed");

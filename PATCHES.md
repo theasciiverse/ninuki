@@ -34,6 +34,17 @@ rules are Shubert's, unchanged.
   `textio.c` and `pente.c`. Credits to William Shubert stay as they are.
   The settings file keeps its name, `~/.pente.ad`, so it is shared with
   Debian's `pente`.
+- **Windows** (x64 and ARM64), each under `_WIN32`: Windows has no
+  `fork()`, so the computer player runs in a thread of its own instead of
+  a child process, over the same pipes (`_pipe()`), and returns instead
+  of exiting when its pipe closes; a new game waits for the thread to
+  finish the move it is thinking about instead of killing it
+  (`src/comp/spawn.c`). Stealth mode (X11 only) does nothing there
+  (`pente.c`). The curses interface starts without `TERM`, which Windows
+  consoles do not set (`cio.c`). `~` in the settings file's name is
+  `%APPDATA%\ninuki` (`wmslib/src/wms/clp.c`). Stand-ins for
+  `sys/ioctl.h`, `sys/wait.h` and `sys/resource.h`, which nothing uses
+  without X11 or sound, are in `asciiverse/win-include/`.
 
 ## Building
 
@@ -45,7 +56,10 @@ Alpine for the static musl binary, `CURSES=ncurses` on macOS).
 `.github/workflows/release.yml` builds Linux x86_64 and aarch64 and macOS
 on a `v<version>-av.<n>` tag, with .deb, .rpm, .apk and Arch packages named
 `ninuki` (`asciiverse/nfpm.yaml`), so they never collide with Debian's
-`pente`. No Windows build: the computer player runs as a forked process.
+`pente`. Windows x64 and ARM64 (from v2.2.5-av.4): MSYS2 with clang, against
+PDCurses 3.9 (`asciiverse/win-pdcurses.sh`, also handed to configure as
+`libcurses.a`), linked statically, `ninuki.exe` in a .zip; both Macs
+build on the Intel runner.
 
 The catalog preview, `asciiverse/ninuki.cast`, is recorded by
 `asciiverse/record-preview.py`: asciinema in tmux, with a small player that

@@ -6,9 +6,31 @@
  * Spawn off the computer.
  */
 
+#ifdef _WIN32
+#include <windows.h>	/* Asciiverse: before configure.h, which defines DATE */
+#endif
 #include <wms.h>
 #include <sys/types.h>
+#ifdef _WIN32
+/*
+ * Asciiverse: Windows has no fork(), so the computer player runs in a
+ * thread of its own, talking over the same pipes.
+ */
+#include <fcntl.h>
+#include <io.h>
+#include <process.h>
+#define  pipe(p)  _pipe((p), 4096, _O_BINARY)
+#define  fork()  (-1)	/* not reached: the thread starts above */
+static HANDLE  comp_thread;
+static void  comp_dispatch(void);
+static unsigned __stdcall  comp_thread_main(void *arg)  {
+  (void)arg;
+  comp_dispatch();
+  return(0);
+}
+#else
 #include <sys/wait.h>
+#endif
 #include "../pente.h"
 #include "comp.h"
 
@@ -45,6 +67,17 @@ void  comp_spawn(int *recv_from_c, int *send_to_c)  {
   recv_from_p = pipes[0];
   *send_to_c = pipes[1];
   
+#ifdef _WIN32
+  (void)forkout;
+  comp_thread = (HANDLE)_beginthreadex(NULL, 0, comp_thread_main, NULL, 0,
+				       NULL);
+  if (comp_thread == 0)  {
+    fprintf(stderr,
+	    "pente: Error: Could not start computer opponent.\n");
+    exit(1);
+  }
+  return;
+#endif
   forkout = fork();
   if (forkout == -1)  {
     fprintf(stderr,
@@ -79,8 +112,15 @@ void  comp_reset(int *recv_from_c, int *send_to_c)  {
   if (comp_active)  {
     close(*recv_from_c);
     close(*send_to_c);
+#ifdef _WIN32
+    /* the thread sees its pipe closed once this move is thought out */
+    (void)status;
+    WaitForSingleObject(comp_thread, INFINITE);
+    CloseHandle(comp_thread);
+#else
     kill(comp_pid, SIGKILL);
     wait(&status);
+#endif
     comp_spawn(recv_from_c, send_to_c);
     comp_active = FALSE;
   }
@@ -94,16 +134,26 @@ static void  comp_dispatch(void)  {
   pl_t  game;
   bd_loc_t  movout;
 
+#ifndef _WIN32
   /* Make sure that we don't save OUR state! */
   signal(SIGTERM, SIG_DFL);
   signal(SIGINT, SIG_DFL);
   signal(SIGPIPE, SIG_DFL);
   signal(SIGHUP, SIG_DFL);
+#endif
 
   rnd_destroy(pe_rnd);
   pe_rnd = rnd_create(time(NULL) ^ getpid());
   for (;;)  {
     amt_read = read(recv_from_p, msgin, msgin_size - 1);
+#ifdef _WIN32
+    /* a thread: return and close its ends instead of exiting the game */
+    if (amt_read <= 0)  {
+      close(recv_from_p);
+      close(send_to_p);
+      return;
+    }
+#endif
     msgin[amt_read] = '\0';
     if (amt_read == 0)
       exit(0);

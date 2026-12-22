@@ -87,8 +87,10 @@ bd_loc_t  cio_init(int *comp_level, uint winner, pl_t *game)  {
 
 
 static bool  open_window(void)  {
+#ifndef _WIN32	/* Asciiverse: Windows consoles have no TERM; PDCurses needs none */
   if (getenv("TERM") == NULL)
     return(FALSE);
+#endif
   printf("Ninuki version " VERSION ", Copyright (C) 1994-1995 William Shubert\n"
 	 "   Ninuki comes with ABSOLUTELY NO WARRANTY and is distrubuted\n"
 	 "   under the Gnu General Public Licence, Version 2\n"

@@ -11,6 +11,26 @@
 set -eu
 cd "$(dirname "$0")/.."
 build=out/build
+if [ -n "${MSYSTEM:-}" ]; then
+  # Windows (MSYS2): PDCurses, built here and linked statically, also as
+  # libcurses.a so configure's curses check finds it; the computer player
+  # is a thread there (src/comp/spawn.c)
+  sh asciiverse/win-pdcurses.sh
+  pdc=$(cygpath -m "$PWD/build/pdcurses")
+  mkdir -p build/pdclib && cp "$pdc/pdcurses.a" build/pdclib/libcurses.a
+  rm -rf "$build" out/ninuki.exe && mkdir -p "$build"
+  tar -cf - --exclude=./out --exclude=./.git --exclude=./dist --exclude=./stage --exclude=./build . | tar -xf - -C "$build"
+  winc=$(cygpath -m "$PWD/asciiverse/win-include")
+  lib=$(cygpath -m "$PWD/build/pdclib")
+  cd "$build"
+  autoconf 2>/dev/null
+  LDFLAGS="-L$lib -static" CC="${CC:-cc} -std=gnu11 -I$pdc -I$winc -DPDC_WIDE -DPDC_FORCE_UTF8" \
+    ./configure --without-x --target=win >/dev/null
+  make LFLAGS="-L$PWD/wmslib -lwms-win $pdc/pdcurses.a -static -s" >/dev/null
+  cp pente-win.exe ../ninuki.exe
+  echo "built ninuki.exe"
+  exit 0
+fi
 rm -rf "$build" out/ninuki && mkdir -p "$build"
 tar -cf - --exclude=./out --exclude=./.git --exclude=./dist --exclude=./stage . | tar -xf - -C "$build"
 cd "$build"
