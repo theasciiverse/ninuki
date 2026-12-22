@@ -6,7 +6,7 @@
 # tag.
 #
 # Linux builds run in Alpine and link ncurses statically (-musl triples).
-# macOS links the system ncurses (both on the Intel runner). Windows x64
+# macOS links the system ncurses. Windows x64
 # and ARM64 (ninuki-<target>.zip): MSYS2 with clang, against PDCurses,
 # statically; the computer player is a thread there.
 
@@ -72,9 +72,7 @@ jobs:
         include:
           - { target: x86_64-apple-darwin, arch: x86_64 }
           - { target: aarch64-apple-darwin, arch: arm64 }
-    # Intel runner for both: the arm64 ones were often not available,
-    # and -arch builds either architecture there
-    runs-on: macos-15-intel
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
         with:
