@@ -58,9 +58,9 @@ on a `v<version>-av.<n>` tag, with .deb, .rpm, .apk and Arch packages named
 `ninuki` (`asciiverse/nfpm.yaml`), so they never collide with Debian's
 `pente`. Windows x64 and ARM64 (from v2.2.5-av.4): MSYS2 with clang, against
 PDCurses 3.9 (`asciiverse/win-pdcurses.sh`, also handed to configure as
-`libcurses.a`), linked statically, `ninuki.exe` in a .zip. The Macs stay on the arm64
-runner: configure runs what it compiles, which an arm64 build cannot do
-on the Intel one.
+`libcurses.a`), linked statically, `ninuki.exe` in a .zip. Both Macs
+build on the Intel runner, arm64 as a cross build (`CONFIGURE_HOST`, so
+configure does not run what it compiles).
 
 The catalog preview, `asciiverse/ninuki.cast`, is recorded by
 `asciiverse/record-preview.py`: asciinema in tmux, with a small player that

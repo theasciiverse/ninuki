@@ -40,7 +40,9 @@ autoconf 2>/dev/null
 # fails to compile there. Every system has memmove now. It rides on CC,
 # because configure sets CFLAGS itself and ignores the environment's.
 [ "$(uname)" = Darwin ] && export CC="${CC:-cc} -DHAVE_MEMMOVE=1"
-./configure --without-x >/dev/null
+# CONFIGURE_HOST: a cross build (macOS arm64 on the Intel runner), so
+# configure does not try to run what it compiles
+./configure --without-x ${CONFIGURE_HOST:+--host=$CONFIGURE_HOST} >/dev/null
 sys=$(sed -n 's/^SYSTEM_TYPE *= *//p' Makefile)
 # upstream links -lcurses -ltermcap; one curses library is all it needs
 lflags="-L$PWD/wmslib -lwms-$sys -l${CURSES:-ncursesw} -lm"

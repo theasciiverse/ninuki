@@ -6,7 +6,7 @@
 # tag.
 #
 # Linux builds run in Alpine and link ncurses statically (-musl triples).
-# macOS links the system ncurses. Windows x64
+# macOS links the system ncurses (both on the Intel runner, arm64 cross-built). Windows x64
 # and ARM64 (ninuki-<target>.zip): MSYS2 with clang, against PDCurses,
 # statically; the computer player is a thread there.
 
@@ -70,9 +70,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { target: x86_64-apple-darwin, arch: x86_64 }
-          - { target: aarch64-apple-darwin, arch: arm64 }
-    runs-on: macos-15
+          - { target: x86_64-apple-darwin, arch: x86_64, host: "" }
+          - { target: aarch64-apple-darwin, arch: arm64, host: aarch64-apple-darwin }
+    # Intel runner for both: the arm64 ones were often not available;
+    # arm64 is cross-built there (CONFIGURE_HOST)
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
         with:
@@ -81,7 +83,7 @@ jobs:
       - name: Build and package
         run: |
           brew install autoconf
-          CC="cc -arch ${{ matrix.arch }}" CURSES=ncurses asciiverse/build.sh
+          CC="cc -arch ${{ matrix.arch }}" CURSES=ncurses CONFIGURE_HOST="${{ matrix.host }}" asciiverse/build.sh
           file out/ninuki
           asciiverse/package.sh ${{ matrix.target }}
 
